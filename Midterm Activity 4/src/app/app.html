@@ -1,0 +1,75 @@
+<div class="modern-wrapper">
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Grow your business!</h1>
+      <p>Managing employees and products with modern Angular Services.
+         Shared data made simple and elegant.</p>
+      <div class="service-meta">
+        <span class="badge">Date: {{todaydate}}</span>
+        <span class="badge">Status: {{componentproperty}}</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <app-new-cmp></app-new-cmp>
+    </section>
+
+    <section class="table-section">
+      <div class="section-header">
+        <h2>01. EMPLOYEES LIST</h2>
+      </div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>FIRST NAME</th>
+              <th>LAST NAME</th>
+              <th>EMAIL</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (employee of employees; track employee.id) {
+              <tr>
+                <td>{{ employee.id }}</td>
+                <td>{{ employee.firstname }}</td>
+                <td>{{ employee.lastname }}</td>
+                <td>{{ employee.email }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="table-section">
+      <div class="section-header">
+        <h2>02. PRODUCT LIST</h2>
+      </div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Product ID</th>
+              <th>Product Name</th>
+              <th>Description</th>
+              <th>Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (product of products; track product.id) {
+              <tr>
+                <td>{{ product.id }}</td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.description }}</td>
+                <td class="price">{{ product.price | number:'1.2-2' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
